@@ -1,0 +1,3 @@
+## 2024-03-09 - Interactive div a11y pattern
+**Learning:** Found a common pattern in the app where `div`s are used for interactive elements (flashcards, quiz options) without `tabindex`, keyboard event listeners, or ARIA roles, preventing keyboard and screen reader access. Additionally, global window keyboard event listeners were used for component-specific navigation, breaking native page scrolling (Spacebar).
+**Action:** When creating or fixing custom interactive components, always ensure they have `role="button"`, `tabindex="0"`, `:focus-visible` styles, and listen to `@keydown.space.prevent` / `@keydown.enter.prevent`. Scope keyboard listeners to the component's root element instead of `window` to prevent breaking default browser behaviors.
