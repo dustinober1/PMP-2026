@@ -1,0 +1,3 @@
+## 2024-03-10 - Using `div`s for interactive components
+**Learning:** `div` elements used as buttons or interactive components (like quiz options and flashcards) lack implicit semantic roles, focusability, and keyboard event handlers. This means screen reader users and keyboard users cannot easily navigate or interact with them.
+**Action:** When converting `div`s to interactive elements, always ensure to explicitly add appropriate ARIA roles (e.g., `role="radio"`, `role="button"`), state attributes (e.g., `aria-checked`, `aria-pressed`, `aria-label`), `tabindex="0"` for keyboard focusability, and handle keyboard events (`@keydown.enter`, `@keydown.space.prevent`) to mirror native behavior.

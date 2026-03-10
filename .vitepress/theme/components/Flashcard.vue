@@ -1,5 +1,13 @@
 <template>
-  <div class="flashcard" :class="{ flipped: isFlipped }" @click="toggleFlip">
+  <div class="flashcard"
+       :class="{ flipped: isFlipped }"
+       @click="toggleFlip"
+       role="button"
+       tabindex="0"
+       :aria-pressed="isFlipped"
+       aria-label="Toggle flashcard"
+       @keydown.enter="toggleFlip"
+       @keydown.space.prevent="toggleFlip">
     <div class="flashcard-inner">
       <div class="flashcard-front">
         <slot name="front">{{ front }}</slot>
