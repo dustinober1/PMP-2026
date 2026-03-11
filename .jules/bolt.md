@@ -1,0 +1,3 @@
+## 2026-03-11 - [Optimize JSON payload size for exams]
+**Learning:** Found that Vitepress was warning about chunk sizes > 500KB. The generated practice-exam JSON files were ~524KB each and included many fields (`distractors`, `correctAnswer`, `wordCount`, `tags`, etc.) that the frontend `ExamSimulator.vue` didn't actually use. The component only needed the shuffled `answers` array which already contains the `isCorrect` flag.
+**Action:** Stripped unused fields in `scripts/generate-full-length-exams.js` before writing the JSON payload, reducing the file size by ~32% to ~360KB each, which resolved the chunk size warning.
