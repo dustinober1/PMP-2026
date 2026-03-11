@@ -14,7 +14,7 @@
       </div>
 
       <div class="quiz-options">
-        <div
+        <button
           v-for="(option, index) in currentQuestion.options"
           :key="index"
           class="quiz-option"
@@ -23,11 +23,13 @@
             'correct': showFeedback && index === currentQuestion.correct,
             'incorrect': showFeedback && selectedOption === index && index !== currentQuestion.correct
           }"
+          :aria-pressed="selectedOption === index"
+          :disabled="showFeedback"
           @click="selectOption(index)"
         >
           <span class="option-letter">{{ String.fromCharCode(65 + index) }}.</span>
-          {{ option }}
-        </div>
+          <span class="option-text">{{ option }}</span>
+        </button>
       </div>
 
       <div v-if="showFeedback" class="quiz-feedback" :class="{ correct: isCorrect, incorrect: !isCorrect }">
@@ -319,14 +321,30 @@ if (props.shuffle) {
   transition: all 0.2s ease;
   display: flex;
   align-items: flex-start;
+  text-align: left;
   gap: 0.75rem;
   line-height: 1.5;
+  width: 100%;
 }
 
-.quiz-option:hover {
+.quiz-option:hover:not(:disabled),
+.quiz-option:focus-visible {
   border-color: var(--color-3);
   background-color: rgba(176, 143, 200, 0.05);
   transform: translateX(2px);
+  outline: none;
+}
+
+.quiz-option:focus-visible {
+  box-shadow: 0 0 0 2px var(--vp-c-bg), 0 0 0 4px var(--color-5);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.option-text {
+  flex: 1;
 }
 
 .quiz-option.selected {
