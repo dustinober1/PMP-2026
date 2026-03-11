@@ -254,13 +254,28 @@ function ensureDir(dirPath) {
 function writeExamFiles(examNumber, focus, questions) {
     ensureDir(OUT_EXAMS_DIR);
 
+    // Strip out fields not needed by the frontend ExamSimulator to reduce bundle size
+    const optimizedQuestions = questions.map(q => ({
+        id: q.id,
+        domain: q.domain,
+        task: q.task,
+        taskNumber: q.taskNumber,
+        enabler: q.enabler,
+        enablerDescription: q.enablerDescription,
+        methodology: q.methodology,
+        scenario: q.scenario,
+        questionText: q.questionText,
+        answers: q.answers,
+        remediation: q.remediation
+    }));
+
     const json = {
         id: `practice-exam-${examNumber}`,
         title: `Practice Exam ${examNumber} (Full-Length Simulation)`,
         focus,
         minutes: 240,
         generatedAt: new Date().toISOString(),
-        questions
+        questions: optimizedQuestions
     };
 
     const jsonPath = path.join(OUT_EXAMS_DIR, `practice-exam-${examNumber}.json`);
