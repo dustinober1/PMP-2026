@@ -16,13 +16,22 @@
     <div class="carousel-content">
       <transition :name="transitionName" mode="out-in">
         <div :key="currentIndex" class="card-wrapper">
-          <div class="flashcard" :class="{ flipped: isFlipped }" @click="toggleFlip">
+          <div
+            class="flashcard"
+            :class="{ flipped: isFlipped }"
+            @click="toggleFlip"
+            role="button"
+            tabindex="0"
+            :aria-expanded="isFlipped"
+            @keydown.enter="toggleFlip"
+            @keydown.space.prevent="toggleFlip"
+          >
             <div class="flashcard-inner">
               <div class="flashcard-front">
                 <slot :name="`front-${currentIndex}`">
                   {{ cards[currentIndex]?.front }}
                 </slot>
-                <div class="hint-icon">↻</div>
+                <div class="hint-icon" aria-hidden="true">↻</div>
               </div>
               <div class="flashcard-back">
                 <slot :name="`back-${currentIndex}`">
@@ -120,9 +129,6 @@ const handleKeydown = (event) => {
     nextCard()
   } else if (event.key === 'ArrowLeft') {
     previousCard()
-  } else if (event.key === ' ' || event.key === 'Enter') {
-    event.preventDefault()
-    toggleFlip()
   }
 }
 
@@ -209,6 +215,12 @@ watch(currentIndex, () => {
   height: 350px;
   perspective: 1000px;
   cursor: pointer;
+}
+
+.flashcard:focus-visible {
+  outline: 2px solid var(--vp-c-brand);
+  outline-offset: 4px;
+  border-radius: 16px;
 }
 
 .flashcard-inner {
