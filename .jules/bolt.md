@@ -1,0 +1,3 @@
+## 2025-03-12 - LocalStorage Thrashing via Vue Watchers
+**Learning:** Watching a continuously updating ref (like `elapsedSeconds` from a timer) and performing expensive synchronous operations (like `JSON.stringify` and `localStorage.setItem` on a large object) in the watcher creates severe main-thread blocking. The ExamSimulator was doing this every second with a large JSON object.
+**Action:** Remove watchers on timer variables. Instead, persist data on explicit user actions (e.g., answering a question, changing sections) and use a separate, less frequent interval (e.g., every 15-30 seconds) for automatic progress saving to prevent data loss.
