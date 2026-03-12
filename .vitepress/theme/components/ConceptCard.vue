@@ -4,12 +4,22 @@
     <div class="concept-description">
       <slot></slot>
     </div>
-    <a v-if="link" :href="link" class="concept-link">{{ linkText || 'Learn more →' }}</a>
+    <a
+      v-if="link"
+      :href="link"
+      class="concept-link"
+      :target="isExternalLink ? '_blank' : undefined"
+      :rel="isExternalLink ? 'noopener noreferrer' : undefined"
+    >
+      {{ linkText || 'Learn more →' }}
+    </a>
   </div>
 </template>
 
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
   title: {
     type: String,
     required: true
@@ -22,6 +32,10 @@ defineProps({
     type: String,
     default: ''
   }
+})
+
+const isExternalLink = computed(() => {
+  return props.link && (props.link.startsWith('http://') || props.link.startsWith('https://'))
 })
 </script>
 
