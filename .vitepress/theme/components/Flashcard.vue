@@ -1,9 +1,18 @@
 <template>
-  <div class="flashcard" :class="{ flipped: isFlipped }" @click="toggleFlip">
+  <div
+    class="flashcard"
+    :class="{ flipped: isFlipped }"
+    @click="toggleFlip"
+    role="button"
+    tabindex="0"
+    :aria-expanded="isFlipped"
+    @keydown.enter="toggleFlip"
+    @keydown.space.prevent="toggleFlip"
+  >
     <div class="flashcard-inner">
       <div class="flashcard-front">
         <slot name="front">{{ front }}</slot>
-        <div class="hint-icon">↻</div>
+        <div class="hint-icon" aria-hidden="true">↻</div>
       </div>
       <div class="flashcard-back">
         <slot name="back">{{ back }}</slot>
@@ -40,6 +49,12 @@ const toggleFlip = () => {
   height: 300px;
   perspective: 1000px;
   cursor: pointer;
+}
+
+.flashcard:focus-visible {
+  outline: 2px solid var(--vp-c-brand);
+  outline-offset: 4px;
+  border-radius: 12px;
 }
 
 .flashcard-inner {
