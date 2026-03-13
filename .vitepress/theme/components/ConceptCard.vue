@@ -4,7 +4,7 @@
     <div class="concept-description">
       <slot></slot>
     </div>
-    <a v-if="link" :href="link" class="concept-link">{{ linkText || 'Learn more →' }}</a>
+    <a v-if="link" :href="link" class="concept-link" :aria-label="`${linkText || 'Learn more'} about ${title}`">{{ linkText || 'Learn more →' }}</a>
   </div>
 </template>
 
