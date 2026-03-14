@@ -255,7 +255,13 @@ loadProgress()
 
 // If shuffling is enabled, shuffle questions
 if (props.shuffle) {
-  const shuffled = [...props.questions].sort(() => Math.random() - 0.5)
+  const shuffled = [...props.questions]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const randomArray = new Uint32Array(1)
+    window.crypto.getRandomValues(randomArray)
+    const j = randomArray[0] % (i + 1)
+    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
   props.questions = shuffled
 }
 </script>
