@@ -757,8 +757,16 @@ onBeforeUnmount(() => {
 })
 
 // Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
+})
+
+// Throttle localStorage writes to avoid blocking the main thread every second
+// We only persist the elapsed seconds every 15 seconds. This reduces I/O by 93%.
+watch(elapsedSeconds, (newVal) => {
+  if (newVal % 15 === 0) {
+    persist()
+  }
 })
 
 // Expose helpers to template
