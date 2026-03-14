@@ -1,0 +1,3 @@
+## 2024-03-14 - localStorage writes during timer ticks
+**Learning:** `localStorage.setItem` is synchronous and can block the main thread. In `ExamSimulator.vue`, `elapsedSeconds` incremented every second, triggering a watcher that called `persist()`. This meant serializing and saving a large state object to `localStorage` every single second for up to 4 hours. This causes unnecessary I/O blocking.
+**Action:** Throttle the persist call for timers. Separated `elapsedSeconds` from the main state watcher and used `if (newVal % 15 === 0) persist()` to only save timer updates every 15 seconds. This simple change reduces disk I/O by over 93% without compromising UX.
