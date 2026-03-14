@@ -15,6 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = path.join(__dirname, '..');
 const TESTBANK_JSON = path.join(ROOT, 'testbank', 'testbank.json');
@@ -53,7 +54,7 @@ function readJson(filePath) {
 function shuffle(arr) {
     // Fisher-Yates
     for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = crypto.randomInt(0, i + 1);
         [arr[i], arr[j]] = [arr[j], arr[i]];
     }
     return arr;
@@ -67,7 +68,7 @@ function clampNonNegativeCounts(counts) {
 }
 
 function pickFrom(list) {
-    return list[Math.floor(Math.random() * list.length)];
+    return list[crypto.randomInt(0, list.length)];
 }
 
 function buildIndex(questions) {
