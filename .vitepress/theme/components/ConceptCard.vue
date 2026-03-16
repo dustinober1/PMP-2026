@@ -4,12 +4,14 @@
     <div class="concept-description">
       <slot></slot>
     </div>
-    <a v-if="link" :href="link" class="concept-link">{{ linkText || 'Learn more →' }}</a>
+    <a v-if="safeLink" :href="safeLink" class="concept-link">{{ linkText || 'Learn more →' }}</a>
   </div>
 </template>
 
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
   title: {
     type: String,
     required: true
@@ -22,6 +24,17 @@ defineProps({
     type: String,
     default: ''
   }
+})
+
+// Security enhancement: Prevent javascript: URIs to mitigate XSS risks
+const safeLink = computed(() => {
+  if (!props.link) return ''
+  const sanitized = props.link.trim()
+  if (sanitized.toLowerCase().startsWith('javascript:')) {
+    console.warn('Security Warning: Blocked potentially unsafe javascript: URI in ConceptCard')
+    return '#'
+  }
+  return sanitized
 })
 </script>
 
