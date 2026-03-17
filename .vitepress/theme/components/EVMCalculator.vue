@@ -1,10 +1,19 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 
 const bac = ref(500000)
 const pv = ref(200000)
 const ev = ref(180000)
 const ac = ref(210000)
+
+// 🛡️ Security Enhancement: Input validation to prevent negative values
+// which could cause unexpected calculation results (NaN, Infinity) or bypass logic constraints.
+const sanitizeInput = (val) => Math.max(0, Number(val) || 0)
+
+watch(bac, (newVal) => { if (newVal < 0) bac.value = sanitizeInput(newVal) })
+watch(pv, (newVal) => { if (newVal < 0) pv.value = sanitizeInput(newVal) })
+watch(ev, (newVal) => { if (newVal < 0) ev.value = sanitizeInput(newVal) })
+watch(ac, (newVal) => { if (newVal < 0) ac.value = sanitizeInput(newVal) })
 
 const formatCurrency = (value) => {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value)
@@ -43,19 +52,19 @@ const getStatusClass = (value, isIndex = false) => {
     <div class="inputs-grid">
       <div class="input-group">
         <label>Budget at Completion (BAC)</label>
-        <input type="number" v-model="bac" />
+        <input type="number" v-model="bac" min="0" />
       </div>
       <div class="input-group">
         <label>Planned Value (PV)</label>
-        <input type="number" v-model="pv" />
+        <input type="number" v-model="pv" min="0" />
       </div>
       <div class="input-group">
         <label>Earned Value (EV)</label>
-        <input type="number" v-model="ev" />
+        <input type="number" v-model="ev" min="0" />
       </div>
       <div class="input-group">
         <label>Actual Cost (AC)</label>
-        <input type="number" v-model="ac" />
+        <input type="number" v-model="ac" min="0" />
       </div>
     </div>
 
