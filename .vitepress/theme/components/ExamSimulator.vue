@@ -858,6 +858,17 @@ const _fmtClock = formatClock
   border: 1px solid var(--vp-c-border);
   background: var(--vp-c-bg);
   cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--vp-c-brand);
+  background: var(--vp-c-bg-soft);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--vp-c-brand);
+  outline-offset: 2px;
 }
 
 .btn:disabled {
@@ -869,6 +880,11 @@ const _fmtClock = formatClock
   background: var(--vp-c-brand);
   color: white;
   border-color: transparent;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--vp-c-brand-dark, var(--vp-c-brand));
+  filter: brightness(0.9);
 }
 
 .exam-body {
@@ -946,10 +962,17 @@ const _fmtClock = formatClock
   border: 1px solid var(--vp-c-border);
   background: var(--vp-c-bg);
   cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .answer:hover {
   border-color: var(--vp-c-brand);
+  background: var(--vp-c-bg-soft);
+}
+
+.answer:focus-visible {
+  outline: 2px solid var(--vp-c-brand);
+  outline-offset: 2px;
 }
 
 .answer.selected {
@@ -1001,6 +1024,17 @@ const _fmtClock = formatClock
   border: 1px solid var(--vp-c-border);
   background: var(--vp-c-bg-soft);
   cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.grid-btn:hover {
+  border-color: var(--vp-c-brand);
+  background: var(--vp-c-bg);
+}
+
+.grid-btn:focus-visible {
+  outline: 2px solid var(--vp-c-brand);
+  outline-offset: 2px;
 }
 
 .grid-btn.answered {
