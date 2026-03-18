@@ -754,11 +754,31 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   stopTimers()
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('beforeunload', persist)
+  }
+  // Guarantee a final save when unmounting
+  persist()
 })
 
-// Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+// Persist on important state changes
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
+})
+
+// Persist periodically based on elapsed time (every 30 seconds)
+// This avoids thrashing localStorage with synchronous JSON serialization every 1000ms
+watch(elapsedSeconds, (newVal) => {
+  if (newVal % 30 === 0) {
+    persist()
+  }
+})
+
+// Ensure we save when the user leaves the page
+onMounted(() => {
+  if (typeof window !== 'undefined') {
+    window.addEventListener('beforeunload', persist)
+  }
 })
 
 // Expose helpers to template
