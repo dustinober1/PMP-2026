@@ -757,8 +757,17 @@ onBeforeUnmount(() => {
 })
 
 // Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
+})
+
+// Throttle timer persistence to avoid saving every single second (I/O overhead)
+watch(elapsedSeconds, (val) => {
+  if (val % 10 === 0) persist()
+})
+
+watch(breakRemainingSeconds, (val) => {
+  if (val % 10 === 0) persist()
 })
 
 // Expose helpers to template
