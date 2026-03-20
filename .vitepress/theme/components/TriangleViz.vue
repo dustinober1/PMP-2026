@@ -4,6 +4,7 @@
       <button 
         @click="mode = 'predictive'" 
         :class="{ active: mode === 'predictive' }"
+        :aria-pressed="mode === 'predictive'"
         class="mode-btn"
       >
         Predictive (Waterfall)
@@ -11,6 +12,7 @@
       <button 
         @click="mode = 'agile'" 
         :class="{ active: mode === 'agile' }"
+        :aria-pressed="mode === 'agile'"
         class="mode-btn"
       >
         Agile (Adaptive)
