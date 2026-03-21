@@ -193,6 +193,7 @@
             class="answer"
             :class="{ selected: selectedIndex === idx }"
             @click="selectAnswer(idx)"
+            :aria-pressed="selectedIndex === idx"
           >
             <span class="letter">{{ String.fromCharCode(65 + idx) }}.</span>
             <span>{{ a.text }}</span>
@@ -955,6 +956,11 @@ const _fmtClock = formatClock
 .answer.selected {
   border-color: var(--vp-c-brand);
   background: var(--vp-c-brand-soft);
+}
+
+.answer:focus-visible {
+  outline: 2px solid var(--vp-c-brand);
+  outline-offset: 2px;
 }
 
 .letter {
