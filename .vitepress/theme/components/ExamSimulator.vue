@@ -509,6 +509,10 @@ function startTimers() {
     if (elapsedSeconds.value >= totalSeconds.value) {
       finalizeExam()
     }
+    // Throttle localStorage writes to every 15 seconds to avoid jank
+    else if (elapsedSeconds.value % 15 === 0) {
+      persist()
+    }
   }, 1000)
 }
 
@@ -531,6 +535,10 @@ function startBreak() {
     breakRemainingSeconds.value--
     if (breakRemainingSeconds.value <= 0) {
       endBreakEarly()
+    }
+    // Throttle localStorage writes to every 15 seconds to avoid jank
+    else if (breakRemainingSeconds.value % 15 === 0) {
+      persist()
     }
   }, 1000)
 }
@@ -757,7 +765,8 @@ onBeforeUnmount(() => {
 })
 
 // Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+// Note: removed elapsedSeconds here to prevent thrashing; it's now handled by throttled saves in the timers
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
 })
 
