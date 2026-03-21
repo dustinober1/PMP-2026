@@ -1,0 +1,4 @@
+## 2023-10-24 - Missing Security Headers in Firebase Hosting Config
+**Vulnerability:** The `firebase.json` hosting configuration did not have security headers configured for the deployed static site. Specifically, `X-Frame-Options`, `X-Content-Type-Options`, `X-XSS-Protection`, and `Referrer-Policy` were missing, making the site vulnerable to clickjacking, MIME-sniffing, and potential XSS or data leakage.
+**Learning:** For static sites deployed via Firebase Hosting, security headers must be explicitly added to the `firebase.json` under the `headers` section. Without this, the site relies entirely on default browser behavior which can be insecure.
+**Prevention:** Always verify that a `firebase.json` file includes a `"headers"` array applying basic security headers (like `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, etc.) to the `**` source path.
