@@ -1,0 +1,3 @@
+## 2024-05-24 - Unnecessary LocalStorage I/O on Timer Tick
+**Learning:** Watching high-frequency state changes (like a 1-second timer tick) and saving directly to `localStorage` causes synchronous I/O blocking on the main thread, leading to potential UI stutters. Furthermore, combining these ticks in a watcher with user-action state (like index changes) that already explicitly call the save function leads to double-saving.
+**Action:** Decouple timer persistence from high-frequency updates (e.g., save every 10-15 seconds instead of every 1 second) and remove redundant watchers for state that is already saved explicitly on user actions.

@@ -322,6 +322,7 @@ const completedBreaks = ref(0)
 
 let examTimer = null
 let breakTimer = null
+let persistTimer = null
 
 const totalQuestions = computed(() => (props.exam?.questions || []).length)
 const examTitle = computed(() => props.exam?.title || 'Practice Exam')
@@ -510,6 +511,11 @@ function startTimers() {
       finalizeExam()
     }
   }, 1000)
+
+  // Periodically save state to localStorage to avoid synchronous I/O every 1 second
+  persistTimer = setInterval(() => {
+    persist()
+  }, 15000)
 }
 
 function stopTimers() {
@@ -520,6 +526,10 @@ function stopTimers() {
   if (breakTimer) {
     clearInterval(breakTimer)
     breakTimer = null
+  }
+  if (persistTimer) {
+    clearInterval(persistTimer)
+    persistTimer = null
   }
 }
 
@@ -757,7 +767,7 @@ onBeforeUnmount(() => {
 })
 
 // Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
 })
 
