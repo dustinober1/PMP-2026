@@ -733,6 +733,13 @@ function loadSavedAttempt() {
   if (!raw) return null
   try {
     const p = JSON.parse(raw)
+
+    // 🛡️ SECURITY: Validate parsed local storage data to prevent insecure deserialization
+    // or execution errors from maliciously modified client-side data
+    if (!p || typeof p !== 'object' || !Array.isArray(p.answers)) {
+      return null
+    }
+
     return p
   } catch {
     return null
