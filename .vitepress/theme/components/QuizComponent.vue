@@ -226,8 +226,19 @@ const loadProgress = () => {
     if (saved) {
       try {
         const progressData = JSON.parse(saved)
+
+        // 🛡️ SECURITY: Validate parsed local storage data to prevent execution errors
+        // from maliciously modified or corrupted client-side data
+        if (!progressData || typeof progressData !== 'object' || !progressData.timestamp || !Array.isArray(progressData.userAnswers)) {
+          throw new Error('Invalid progress data format')
+        }
+
         // Only restore if it's from the last 24 hours
         const savedTime = new Date(progressData.timestamp)
+        if (isNaN(savedTime.getTime())) {
+          throw new Error('Invalid timestamp format')
+        }
+
         const now = new Date()
         const hoursDiff = (now - savedTime) / (1000 * 60 * 60)
 
