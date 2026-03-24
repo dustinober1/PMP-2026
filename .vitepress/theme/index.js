@@ -1,4 +1,5 @@
 import Theme from 'vitepress/theme-without-fonts'
+import { defineAsyncComponent } from 'vue'
 import './styles/custom.css'
 import './styles/vars.css'
 
@@ -6,15 +7,17 @@ import './styles/vars.css'
 import CustomLayout from './CustomLayout.vue'
 
 // Import custom components
-import QuizComponent from './components/QuizComponent.vue'
-import ProgressBar from './components/ProgressBar.vue'
-import ConceptGrid from './components/ConceptGrid.vue'
-import ConceptCard from './components/ConceptCard.vue'
-import PowerInterestGrid from './components/PowerInterestGrid.vue'
-import TriangleViz from './components/TriangleViz.vue'
-import FlashcardCarousel from './components/FlashcardCarousel.vue'
 import BuyMeCoffee from './components/BuyMeCoffee.vue'
-import AudioPlayer from './components/AudioPlayer.vue'
+
+// Async components for better code splitting and smaller main bundle
+const QuizComponent = defineAsyncComponent(() => import('./components/QuizComponent.vue'))
+const ProgressBar = defineAsyncComponent(() => import('./components/ProgressBar.vue'))
+const ConceptGrid = defineAsyncComponent(() => import('./components/ConceptGrid.vue'))
+const ConceptCard = defineAsyncComponent(() => import('./components/ConceptCard.vue'))
+const PowerInterestGrid = defineAsyncComponent(() => import('./components/PowerInterestGrid.vue'))
+const TriangleViz = defineAsyncComponent(() => import('./components/TriangleViz.vue'))
+const FlashcardCarousel = defineAsyncComponent(() => import('./components/FlashcardCarousel.vue'))
+const AudioPlayer = defineAsyncComponent(() => import('./components/AudioPlayer.vue'))
 
 export default {
   extends: Theme,
