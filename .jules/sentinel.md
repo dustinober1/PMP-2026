@@ -1,0 +1,4 @@
+## 2026-03-24 - Missing Security Headers in Firebase Deployment
+**Vulnerability:** Missing strict security headers (e.g., X-Frame-Options, Strict-Transport-Security, X-Content-Type-Options, Referrer-Policy) in `firebase.json`.
+**Learning:** For statically built sites deployed via Firebase Hosting, security headers are not automatically applied unless explicitly defined in `firebase.json`'s `headers` configuration. Even static documentation sites should be hardened against Clickjacking, MIME-type sniffing, and enforce HTTPS to provide defense in depth.
+**Prevention:** Always check deployment configurations (like `firebase.json` or `vercel.json`) and configure appropriate security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Strict-Transport-Security: max-age=31536000; includeSubDomains`, `Referrer-Policy: strict-origin-when-cross-origin`) to secure the application.
