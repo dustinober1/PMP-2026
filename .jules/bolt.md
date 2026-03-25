@@ -1,0 +1,3 @@
+## 2024-05-15 - [Computed Properties Performance in ExamSimulator.vue]
+**Learning:** In `ExamSimulator.vue`, multiple computed properties (`correctCount`, `domainStats`, and `taskStats`) were independently iterating over the entire `session.questions` array, leading to redundant $O(3n)$ operations.
+**Action:** Combine multiple independent computations into a single, unified computation pass (e.g., `examStats`) when they all derive their values from the same list of items. This avoids redundant loop evaluations and reduces overhead drastically from $O(3n)$ to $O(n)$, making recalculation noticeably faster when handling state changes for large lists (like submitting a long exam simulation).
