@@ -16,7 +16,17 @@
     <div class="carousel-content">
       <transition :name="transitionName" mode="out-in">
         <div :key="currentIndex" class="card-wrapper">
-          <div class="flashcard" :class="{ flipped: isFlipped }" @click="toggleFlip">
+          <div
+            class="flashcard"
+            :class="{ flipped: isFlipped }"
+            @click="toggleFlip"
+            @keydown.enter="toggleFlip"
+            @keydown.space.prevent="toggleFlip"
+            tabindex="0"
+            role="button"
+            :aria-expanded="isFlipped"
+            aria-label="Flashcard. Press Enter or Space to flip."
+          >
             <div class="flashcard-inner">
               <div class="flashcard-front">
                 <slot :name="`front-${currentIndex}`">
@@ -219,6 +229,12 @@ watch(currentIndex, () => {
   transition: transform 0.6s;
   transform-style: preserve-3d;
   box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.1), 0 4px 8px -2px rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+}
+
+.flashcard:focus-visible {
+  outline: 2px solid var(--vp-c-brand);
+  outline-offset: 4px;
   border-radius: 16px;
 }
 
