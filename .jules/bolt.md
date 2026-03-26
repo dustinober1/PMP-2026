@@ -1,0 +1,3 @@
+## 2025-05-15 - Intl.NumberFormat Instantiation Overhead in Vue Templates
+**Learning:** `Intl.NumberFormat` instantiation is relatively slow in JavaScript. When used inside functions that are bound to a Vue template (e.g., for formatting computed properties like cost and schedule indices), these instantiations occur on every re-render. In components with frequent state updates (like `v-model` bound inputs updated on every keystroke), this causes significant performance degradation.
+**Action:** Always extract `Intl.NumberFormat` (and `Intl.DateTimeFormat`) instantiations outside of render functions or template-bound methods. Create a single formatter instance and reuse it by calling `.format()` on the pre-created instance.
