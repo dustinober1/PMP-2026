@@ -6,12 +6,17 @@ const pv = ref(200000)
 const ev = ref(180000)
 const ac = ref(210000)
 
+// ⚡ Bolt: Cache Intl.NumberFormat instances outside the formatting functions.
+// Creating these instances is expensive and doing so inside functions called
+// during every render (especially with v-model inputs) causes performance degradation.
+const currencyFormatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
 const formatCurrency = (value) => {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value)
+  return currencyFormatter.format(value)
 }
 
+const numberFormatter = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const formatNumber = (value) => {
-  return new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)
+  return numberFormatter.format(value)
 }
 
 const cv = computed(() => ev.value - ac.value)
