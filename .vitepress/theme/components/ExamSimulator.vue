@@ -155,16 +155,16 @@
     <div v-else class="exam-body">
       <div class="exam-toolbar">
         <div class="toolbar-left">
-          <button class="btn" @click="prevQuestion" :disabled="!canGoPrev">Previous</button>
-          <button class="btn" @click="nextQuestion" :disabled="!canGoNext">Next</button>
-          <button class="btn" @click="clearAnswer" :disabled="selectedIndex === null">Clear</button>
+          <button class="btn" @click="prevQuestion" :disabled="!canGoPrev" aria-label="Previous question">Previous</button>
+          <button class="btn" @click="nextQuestion" :disabled="!canGoNext" aria-label="Next question">Next</button>
+          <button class="btn" @click="clearAnswer" :disabled="selectedIndex === null" aria-label="Clear answer">Clear</button>
         </div>
 
         <div class="toolbar-right">
-          <button class="btn" @click="toggleFlag">
+          <button class="btn" @click="toggleFlag" :aria-pressed="isFlagged(activeQuestionGlobalIndex)" aria-label="Toggle flag for review">
             {{ isFlagged(activeQuestionGlobalIndex) ? 'Unflag' : 'Flag' }}
           </button>
-          <button class="btn primary" @click="openSectionReview">Review Section</button>
+          <button class="btn primary" @click="openSectionReview" aria-label="Review section">Review Section</button>
         </div>
       </div>
 
