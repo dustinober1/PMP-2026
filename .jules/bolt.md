@@ -1,0 +1,3 @@
+## 2024-03-28 - ExamSimulator LocalStorage Throttling
+**Learning:** Writing to `localStorage` inside a `watch` triggered by a high-frequency event (like a timer ticking every second) causes unnecessary synchronous writes that can block the main thread and lead to minor hitching or performance degradation, especially with larger payloads like full exam session states.
+**Action:** Throttle these frequent operations. In Vue, you can write a separate watcher specifically for the high-frequency value (e.g. `elapsedSeconds`) and wrap the expensive write in a modulo condition (`newVal % 15 === 0`) to drastically reduce the frequency of main thread blocking operations while preserving the core feature's utility.
