@@ -1,0 +1,3 @@
+## 2024-03-29 - [ExamSimulator Stats Optimization]
+**Learning:** ExamSimulator.vue has multiple computed properties (`correctCount`, `domainStats`, `taskStats`) that each iterate over the entire `session.questions` array and call `isCorrect(i)` repeatedly for every single element. `session.questions.length` can be up to 180 (3 sections of 60/60/65). This is an O(N) operation happening 3 times, with a somewhat expensive `isCorrect` method calling `answers.value` and multiple null checks each time.
+**Action:** Combine `correctCount`, `domainStats`, and `taskStats` calculations into a single `computed` property or separate computed properties that depend on a base pass, reducing the number of loops from 3 to 1 and preventing redundant calls to `isCorrect(i)`.
