@@ -506,6 +506,11 @@ function startTimers() {
   examTimer = setInterval(() => {
     if (mode.value !== 'exam') return
     elapsedSeconds.value++
+
+    // Throttle persistence to every 15 seconds to avoid writing large payload synchronously
+    // every single second while exam is active
+    if (elapsedSeconds.value % 15 === 0) persist()
+
     if (elapsedSeconds.value >= totalSeconds.value) {
       finalizeExam()
     }
@@ -529,6 +534,10 @@ function startBreak() {
   stopTimers()
   breakTimer = setInterval(() => {
     breakRemainingSeconds.value--
+
+    // Throttle persistence to every 15 seconds during break
+    if (breakRemainingSeconds.value % 15 === 0) persist()
+
     if (breakRemainingSeconds.value <= 0) {
       endBreakEarly()
     }
@@ -757,7 +766,7 @@ onBeforeUnmount(() => {
 })
 
 // Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
 })
 
