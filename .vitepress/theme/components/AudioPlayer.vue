@@ -1,7 +1,7 @@
 <template>
   <div class="audio-player">
-    <span class="audio-label">🎧 Listen to this chapter:</span>
-    <audio controls :src="audioSrc">
+    <span class="audio-label">🎧 {{ label }}</span>
+    <audio controls :src="audioSrc" :aria-label="`Audio for Chapter ${chapter}`" :title="`Play Chapter ${chapter} Audio`">
       Your browser does not support the audio element.
     </audio>
   </div>
