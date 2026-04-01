@@ -186,11 +186,13 @@
           <div class="stem-text">{{ activeQuestion.questionText }}</div>
         </div>
 
-        <div class="answers">
+        <div class="answers" role="radiogroup" aria-label="Exam answers">
           <button
             v-for="(a, idx) in activeQuestion.answers"
             :key="idx"
             class="answer"
+            role="radio"
+            :aria-checked="selectedIndex === idx"
             :class="{ selected: selectedIndex === idx }"
             @click="selectAnswer(idx)"
           >
