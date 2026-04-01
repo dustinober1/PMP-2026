@@ -756,9 +756,17 @@ onBeforeUnmount(() => {
   stopTimers()
 })
 
-// Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+// Persist on important state changes
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
+})
+
+// Throttle time-based persistence to every 10 seconds to avoid blocking the main thread
+// with synchronous localStorage writes every second.
+watch(elapsedSeconds, (newVal) => {
+  if (newVal % 10 === 0) {
+    persist()
+  }
 })
 
 // Expose helpers to template

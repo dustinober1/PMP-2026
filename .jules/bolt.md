@@ -1,0 +1,3 @@
+## 2025-04-01 - Throttling localStorage Writes in Vue Watchers
+**Learning:** Watching a time-based property (like `elapsedSeconds` updating every second via `setInterval`) and writing a large JSON object to `localStorage` synchronously on every update can cause significant main thread blocking and performance issues in a Vue component (e.g., in `ExamSimulator.vue`).
+**Action:** When saving state that includes a frequently updating timer, separate the watcher for the timer from the watcher for other state changes. Throttle the timer-based saves (e.g., `if (newVal % 10 === 0) persist()`) to reduce synchronous I/O overhead while still maintaining reasonably current state.
