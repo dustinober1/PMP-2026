@@ -15,6 +15,8 @@ onMounted(() => {
   if (typeof window !== 'undefined' && !document.querySelector('script[data-name="bmc-button"]')) {
     const script = document.createElement('script')
     script.src = 'https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js'
+    script.crossOrigin = 'anonymous'
+    script.integrity = 'sha384-OibPdNn05smfqAFi21q8C4YkzZLEjwXs7kTtiqrJwOv7PtZefVaGPzKgX4rJfvWv'
     script.setAttribute('data-name', 'bmc-button')
     script.setAttribute('data-slug', 'dustinober')
     script.setAttribute('data-color', '#40DCA5')
