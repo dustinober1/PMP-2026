@@ -506,6 +506,14 @@ function startTimers() {
   examTimer = setInterval(() => {
     if (mode.value !== 'exam') return
     elapsedSeconds.value++
+
+    // ⚡ Bolt Performance Optimization:
+    // Only persist every 15 seconds to avoid synchronously writing to localStorage
+    // on every single tick, which blocks the main thread.
+    if (elapsedSeconds.value % 15 === 0) {
+      persist()
+    }
+
     if (elapsedSeconds.value >= totalSeconds.value) {
       finalizeExam()
     }
@@ -529,6 +537,13 @@ function startBreak() {
   stopTimers()
   breakTimer = setInterval(() => {
     breakRemainingSeconds.value--
+
+    // ⚡ Bolt Performance Optimization:
+    // Only persist every 15 seconds during break
+    if (breakRemainingSeconds.value % 15 === 0) {
+      persist()
+    }
+
     if (breakRemainingSeconds.value <= 0) {
       endBreakEarly()
     }
@@ -757,7 +772,11 @@ onBeforeUnmount(() => {
 })
 
 // Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+// ⚡ Bolt Performance Optimization:
+// Removed elapsedSeconds from watch array because it changes every second,
+// causing excessive synchronous writes to localStorage. Time persistence is now handled
+// in the setInterval callbacks (every 15s).
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
 })
 
