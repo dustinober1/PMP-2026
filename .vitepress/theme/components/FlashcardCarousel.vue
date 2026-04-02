@@ -16,7 +16,16 @@
     <div class="carousel-content">
       <transition :name="transitionName" mode="out-in">
         <div :key="currentIndex" class="card-wrapper">
-          <div class="flashcard" :class="{ flipped: isFlipped }" @click="toggleFlip">
+          <div
+            class="flashcard"
+            :class="{ flipped: isFlipped }"
+            @click="toggleFlip"
+            @keydown.space.prevent="toggleFlip"
+            @keydown.enter.prevent="toggleFlip"
+            role="button"
+            tabindex="0"
+            :aria-pressed="isFlipped"
+          >
             <div class="flashcard-inner">
               <div class="flashcard-front">
                 <slot :name="`front-${currentIndex}`">
@@ -209,6 +218,12 @@ watch(currentIndex, () => {
   height: 350px;
   perspective: 1000px;
   cursor: pointer;
+  border-radius: 16px;
+}
+
+.flashcard:focus-visible {
+  outline: 2px solid var(--vp-c-brand);
+  outline-offset: 2px;
 }
 
 .flashcard-inner {
