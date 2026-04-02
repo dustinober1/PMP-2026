@@ -552,7 +552,9 @@ function finalizeExam() {
 
 function startNew() {
   clearSavedAttempt()
-  const seed = Math.floor(Math.random() * 2 ** 31)
+  const array = new Uint32Array(1)
+  crypto.getRandomValues(array)
+  const seed = array[0] >>> 1 // Ensure it fits within 2**31
   session.seed = seed
   session.questions = buildSessionQuestions(seed)
 
