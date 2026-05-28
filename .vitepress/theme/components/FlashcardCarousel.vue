@@ -16,7 +16,7 @@
     <div class="carousel-content">
       <transition :name="transitionName" mode="out-in">
         <div :key="currentIndex" class="card-wrapper">
-          <div class="flashcard" :class="{ flipped: isFlipped }" @click="toggleFlip">
+          <button class="flashcard" :class="{ flipped: isFlipped }" @click="toggleFlip" aria-label="Toggle flashcard">
             <div class="flashcard-inner">
               <div class="flashcard-front">
                 <slot :name="`front-${currentIndex}`">
@@ -30,7 +30,7 @@
                 </slot>
               </div>
             </div>
-          </div>
+          </button>
         </div>
       </transition>
     </div>
@@ -209,6 +209,9 @@ watch(currentIndex, () => {
   height: 350px;
   perspective: 1000px;
   cursor: pointer;
+  border: none;
+  padding: 0;
+  font-family: inherit;
 }
 
 .flashcard-inner {
