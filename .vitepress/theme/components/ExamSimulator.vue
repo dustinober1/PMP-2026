@@ -506,6 +506,12 @@ function startTimers() {
   examTimer = setInterval(() => {
     if (mode.value !== 'exam') return
     elapsedSeconds.value++
+
+    // Periodically save timer state (every 10 seconds) instead of every second to reduce sync I/O blocking
+    if (elapsedSeconds.value % 10 === 0) {
+      persist()
+    }
+
     if (elapsedSeconds.value >= totalSeconds.value) {
       finalizeExam()
     }
@@ -529,6 +535,12 @@ function startBreak() {
   stopTimers()
   breakTimer = setInterval(() => {
     breakRemainingSeconds.value--
+
+    // Periodically save break timer state
+    if (breakRemainingSeconds.value % 10 === 0) {
+      persist()
+    }
+
     if (breakRemainingSeconds.value <= 0) {
       endBreakEarly()
     }
@@ -757,7 +769,7 @@ onBeforeUnmount(() => {
 })
 
 // Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
 })
 
