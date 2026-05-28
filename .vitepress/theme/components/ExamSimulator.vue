@@ -155,9 +155,9 @@
     <div v-else class="exam-body">
       <div class="exam-toolbar">
         <div class="toolbar-left">
-          <button class="btn" @click="prevQuestion" :disabled="!canGoPrev">Previous</button>
-          <button class="btn" @click="nextQuestion" :disabled="!canGoNext">Next</button>
-          <button class="btn" @click="clearAnswer" :disabled="selectedIndex === null">Clear</button>
+          <button class="btn" @click="prevQuestion" :disabled="!canGoPrev" aria-label="Previous Question">Previous</button>
+          <button class="btn" @click="nextQuestion" :disabled="!canGoNext" aria-label="Next Question">Next</button>
+          <button class="btn" @click="clearAnswer" :disabled="selectedIndex === null" aria-label="Clear answer">Clear</button>
         </div>
 
         <div class="toolbar-right">
@@ -192,6 +192,7 @@
             :key="idx"
             class="answer"
             :class="{ selected: selectedIndex === idx }"
+            :aria-pressed="selectedIndex === idx"
             @click="selectAnswer(idx)"
           >
             <span class="letter">{{ String.fromCharCode(65 + idx) }}.</span>

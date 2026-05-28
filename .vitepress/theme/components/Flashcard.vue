@@ -1,5 +1,5 @@
 <template>
-  <div class="flashcard" :class="{ flipped: isFlipped }" @click="toggleFlip">
+  <button class="flashcard" :class="{ flipped: isFlipped }" @click="toggleFlip" aria-label="Toggle flashcard">
     <div class="flashcard-inner">
       <div class="flashcard-front">
         <slot name="front">{{ front }}</slot>
@@ -9,7 +9,7 @@
         <slot name="back">{{ back }}</slot>
       </div>
     </div>
-  </div>
+  </button>
 </template>
 
 <script setup>
@@ -40,6 +40,9 @@ const toggleFlip = () => {
   height: 300px;
   perspective: 1000px;
   cursor: pointer;
+  border: none;
+  padding: 0;
+  font-family: inherit;
 }
 
 .flashcard-inner {
