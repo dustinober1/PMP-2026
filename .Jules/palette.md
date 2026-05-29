@@ -1,0 +1,3 @@
+## 2024-05-29 - [Flashcard Component Accessibility]
+**Learning:** Interactive `div` elements used as cards (like Flashcard components) require specific keyboard and screen reader accessibility support when they function as buttons. A common issue is the lack of `tabindex="0"`, `role="button"`, and keyboard event handlers (`@keydown.enter`, `@keydown.space.prevent`).
+**Action:** When creating or reviewing interactive cards, ensure they have `role="button"`, `tabindex="0"`, handle Enter and Space keys for interactions, and have `aria-pressed` or `aria-expanded` to convey their state. Also, always provide a `:focus-visible` style for keyboard users.
