@@ -1,0 +1,4 @@
+## 2024-05-30 - Replace clickable divs with buttons for proper a11y
+
+**Learning:** When using components like quizzes or multiple-choice exams that present interactive options, it's crucial to use semantic `<button>` elements instead of clickable `<div>`s to ensure native keyboard navigation and focus states. Furthermore, applying ARIA `radiogroup` and `radio` roles accurately conveys the component's single-choice nature to screen readers.
+**Action:** When implementing interactive lists or multiple-choice questions, always ensure options are structured as `<button role="radio">` inside a container with `role="radiogroup"`. Bind `aria-checked` dynamically based on the selected state and provide proper disabled states (`:disabled="condition"`) rather than relying purely on CSS or logic blocking.
