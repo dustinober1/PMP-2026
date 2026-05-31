@@ -1,7 +1,7 @@
 <template>
   <div class="audio-player">
     <span class="audio-label">🎧 Listen to this chapter:</span>
-    <audio controls :src="audioSrc">
+    <audio controls preload="none" :src="audioSrc">
       Your browser does not support the audio element.
     </audio>
   </div>
