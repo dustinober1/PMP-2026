@@ -47,6 +47,7 @@ onMounted(() => {
           src="https://cdn.buymeacoffee.com/buttons/v2/default-green.png" 
           alt="Buy Me A Coffee" 
           class="bmc-img"
+          loading="lazy"
         />
       </a>
     </div>
