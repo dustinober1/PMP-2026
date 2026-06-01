@@ -1,0 +1,3 @@
+## 2024-05-24 - Convert Quiz Divs to Buttons
+**Learning:** Found a common accessibility anti-pattern in the codebase where `div` elements were used as pseudo-buttons for quiz options. This prevents keyboard focus (`tabindex="0"`) and native keyboard interaction (Space/Enter). Additionally, screen readers don't recognize these `div` elements as actionable elements, thus breaking the expected UX.
+**Action:** Replaced the `div` wrapper with a `button` element and added semantic attributes like `:disabled="showFeedback"` and `:aria-pressed="selectedOption === index"`. Replaced any missing styles to ensure that the buttons looked identical to the original elements.
