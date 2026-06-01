@@ -1,0 +1,3 @@
+## 2026-06-01 - Prevent continuous localStorage writes in Vue watch
+**Learning:** Watching a timer ref (`elapsedSeconds`) alongside other application state to trigger `persist()` calls `JSON.stringify()` and synchronous `localStorage.setItem` every single second. This causes unnecessary main thread blocking and degrades performance during a timed exam.
+**Action:** Removed the 1-second interval timer from the `watch` array. Rely on user actions (like selecting answers, changing questions) which naturally trigger `persist()` to capture progress and implicitly save the current elapsed time without continuous I/O overhead.
