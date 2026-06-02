@@ -1,0 +1,3 @@
+## 2026-06-02 - Interactive Elements Must Be Keyboard Accessible
+**Learning:** Found that custom interactive components built with generic `div`s (like `Flashcard.vue`) lacked keyboard support and ARIA semantics. Since they weren't natively focusable buttons, keyboard-only and screen reader users were unable to flip the cards to read the other side.
+**Action:** When creating interactive UI components using non-interactive elements like `div` or `span`, always add `role="button"`, `tabindex="0"`, `:aria-expanded="state"`, and wire up `@keydown.enter` and `@keydown.space.prevent` handlers so they match the native button UX. Ensure `:focus-visible` styling is present for visual keyboard accessibility.
