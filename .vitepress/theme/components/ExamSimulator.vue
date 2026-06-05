@@ -508,6 +508,9 @@ function startTimers() {
     elapsedSeconds.value++
     if (elapsedSeconds.value >= totalSeconds.value) {
       finalizeExam()
+    } else if (elapsedSeconds.value % 15 === 0) {
+      // ⚡ Bolt: Persist state every 15 seconds instead of every second to reduce localStorage thrashing
+      persist()
     }
   }, 1000)
 }
@@ -757,7 +760,8 @@ onBeforeUnmount(() => {
 })
 
 // Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+// ⚡ Bolt: Removed elapsedSeconds from watch to prevent synchronous localStorage writes every second
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
 })
 
