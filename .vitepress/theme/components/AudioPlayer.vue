@@ -1,7 +1,8 @@
 <template>
   <div class="audio-player">
     <span class="audio-label">🎧 Listen to this chapter:</span>
-    <audio controls :src="audioSrc">
+    <!-- preload="none" saves bandwidth and speeds up initial page load by preventing eager audio downloading -->
+    <audio controls :src="audioSrc" preload="none">
       Your browser does not support the audio element.
     </audio>
   </div>

@@ -43,10 +43,12 @@ onMounted(() => {
         rel="noopener noreferrer"
         class="bmc-link"
       >
+        <!-- loading="lazy" defers image loading until it enters the viewport to save initial bandwidth -->
         <img 
           src="https://cdn.buymeacoffee.com/buttons/v2/default-green.png" 
           alt="Buy Me A Coffee" 
           class="bmc-img"
+          loading="lazy"
         />
       </a>
     </div>
