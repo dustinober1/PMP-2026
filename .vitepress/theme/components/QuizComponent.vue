@@ -13,7 +13,7 @@
         {{ currentQuestion.text }}
       </div>
 
-      <div class="quiz-options">
+      <div class="quiz-options" role="radiogroup" aria-label="Quiz options">
         <div
           v-for="(option, index) in currentQuestion.options"
           :key="index"
@@ -24,6 +24,11 @@
             'incorrect': showFeedback && selectedOption === index && index !== currentQuestion.correct
           }"
           @click="selectOption(index)"
+          @keydown.enter="selectOption(index)"
+          @keydown.space.prevent="selectOption(index)"
+          role="radio"
+          tabindex="0"
+          :aria-checked="selectedOption === index"
         >
           <span class="option-letter">{{ String.fromCharCode(65 + index) }}.</span>
           {{ option }}
@@ -327,6 +332,11 @@ if (props.shuffle) {
   border-color: var(--color-3);
   background-color: rgba(176, 143, 200, 0.05);
   transform: translateX(2px);
+}
+
+.quiz-option:focus-visible {
+  outline: 2px solid var(--color-5);
+  outline-offset: 2px;
 }
 
 .quiz-option.selected {

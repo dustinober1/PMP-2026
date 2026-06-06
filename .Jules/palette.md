@@ -1,0 +1,3 @@
+## 2026-06-06 - Added Keyboard Navigation to Custom Div Buttons
+**Learning:** Found that custom buttons built using `<div>` elements with `@click` handlers are inaccessible to keyboard and screen reader users by default. To make them accessible, they require `role`, `tabindex`, and appropriate `aria` states, as well as explicit keyboard event listeners (like `@keydown.enter` and `@keydown.space.prevent`).
+**Action:** Next time I encounter a `<div>` acting as a button or interactive element, I will verify it has `role`, `tabindex`, `aria-*" attributes if necessary, and keyboard support for activation via Enter and Spacebar.
