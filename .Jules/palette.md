@@ -1,0 +1,3 @@
+## 2024-03-24 - Custom Component Keyboard Accessibility
+**Learning:** Custom interactive components (like `div.quiz-option` or `div.flashcard`) need explicit semantic roles, `tabindex`, keyboard event listeners (`@keydown.enter`, `@keydown.space`), and `focus-visible` styling to be accessible to keyboard users. Simply adding an `@click` handler leaves out users who navigate via keyboard. Also, disabling buttons should include a `title` or tooltip explaining why the button is disabled to improve the experience.
+**Action:** Always ensure that custom interactive components are fully navigable and operable via keyboard, and provide context for disabled states in interactive forms.

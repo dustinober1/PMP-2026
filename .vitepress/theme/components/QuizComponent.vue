@@ -24,6 +24,11 @@
             'incorrect': showFeedback && selectedOption === index && index !== currentQuestion.correct
           }"
           @click="selectOption(index)"
+          @keydown.enter.prevent="selectOption(index)"
+          @keydown.space.prevent="selectOption(index)"
+          role="button"
+          tabindex="0"
+          :aria-pressed="selectedOption === index"
         >
           <span class="option-letter">{{ String.fromCharCode(65 + index) }}.</span>
           {{ option }}
@@ -48,6 +53,7 @@
           class="quiz-button primary"
           @click="submitAnswer"
           :disabled="selectedOption === null"
+          :title="selectedOption === null ? 'Select an answer to enable' : undefined"
         >
           Submit Answer
         </button>
@@ -323,10 +329,12 @@ if (props.shuffle) {
   line-height: 1.5;
 }
 
-.quiz-option:hover {
+.quiz-option:hover,
+.quiz-option:focus-visible {
   border-color: var(--color-3);
   background-color: rgba(176, 143, 200, 0.05);
   transform: translateX(2px);
+  outline: none;
 }
 
 .quiz-option.selected {
