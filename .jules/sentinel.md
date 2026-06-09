@@ -1,0 +1,4 @@
+## 2025-06-09 - Add Security Headers to Firebase Hosting Configuration
+**Vulnerability:** Missing HTTP Security Headers (CSP, X-Frame-Options, X-Content-Type-Options, Strict-Transport-Security, Referrer-Policy).
+**Learning:** The Firebase configuration (`firebase.json`) was missing basic security headers, potentially exposing the application to clickjacking, MIME-type sniffing, XSS, and insecure transport downgrades. Since VitePress generates static sites and hosting relies on Firebase, the most reliable and central place to enforce headers is directly in `firebase.json`'s hosting configuration.
+**Prevention:** Always verify and include security headers when setting up a new hosting provider. Incorporate standard headers directly into the hosting configuration file (`firebase.json` for Firebase, `netlify.toml` for Netlify, etc.) to ensure that all static assets and the `index.html` entry point are delivered securely.
