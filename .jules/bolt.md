@@ -1,0 +1,3 @@
+## 2026-06-11 - Optimize Exam Simulator LocalStorage Writes
+**Learning:** In VitePress/Vue single page applications, synchronous `localStorage.setItem` calls inside a 1-second interval watcher block the main thread and cause UI jank. Additionally, when using `beforeunload` to catch page exits for saving state, it's critical to also add cleanup in `onBeforeUnmount` to avoid memory leaks, and invoke the save function in `onBeforeUnmount` to handle SPA client-side routing where `beforeunload` doesn't fire.
+**Action:** Throttle localStorage writes for high-frequency state updates (like timers). Always pair global window event listeners (`beforeunload`) with explicit component teardown logic (`onBeforeUnmount`) in Vue to prevent memory leaks and handle SPA routing.
