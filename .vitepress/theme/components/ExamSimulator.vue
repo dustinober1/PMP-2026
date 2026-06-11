@@ -746,19 +746,48 @@ function clearSavedAttempt() {
 
 // ---- Lifecycle
 
+const handleBeforeUnload = () => {
+  if (started.value && mode.value !== 'complete') {
+    persist()
+  }
+}
+
 onMounted(() => {
   // Ensure expected length
   if (!props.exam?.questions?.length) return
   // Don't auto-resume; show explicit button.
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('beforeunload', handleBeforeUnload)
+  }
 })
 
 onBeforeUnmount(() => {
   stopTimers()
+
+  if (started.value && mode.value !== 'complete') {
+    persist()
+  }
+
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('beforeunload', handleBeforeUnload)
+  }
 })
 
-// Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+// ⚡ Bolt Performance Optimization:
+// Removed elapsedSeconds from the watcher to prevent synchronous localStorage
+// writes every second, which blocks the main thread.
+// Instead, we persist the timer state only when necessary (e.g., changing questions, modes)
+// and specifically every 15 seconds to ensure we don't lose too much time on a sudden refresh.
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
+})
+
+watch(elapsedSeconds, (newVal) => {
+  // Save every 15 seconds to prevent significant time loss on refresh
+  if (newVal % 15 === 0) {
+    persist()
+  }
 })
 
 // Expose helpers to template
