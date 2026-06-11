@@ -1,0 +1,3 @@
+## 2026-06-11 - Programmatic Association of Form Labels and Inputs
+**Learning:** I found that in some form components (like `EVMCalculator.vue`), `<label>` elements were placed near `<input>` fields but lacked explicit `for` attributes connecting them to the corresponding `id` on the input. This means screen readers wouldn't announce the labels when focusing the inputs, degrading accessibility.
+**Action:** Always ensure that every form `<label>` explicitly uses the `for` attribute mapping to the corresponding `<input>`'s `id` attribute. This ensures proper programmatic association for screen readers and allows users to click the label to focus the input field.
