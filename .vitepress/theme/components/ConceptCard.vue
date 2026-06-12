@@ -4,12 +4,14 @@
     <div class="concept-description">
       <slot></slot>
     </div>
-    <a v-if="link" :href="link" class="concept-link">{{ linkText || 'Learn more →' }}</a>
+    <a v-if="safeLink" :href="safeLink" class="concept-link">{{ linkText || 'Learn more →' }}</a>
   </div>
 </template>
 
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
   title: {
     type: String,
     required: true
@@ -22,6 +24,28 @@ defineProps({
     type: String,
     default: ''
   }
+})
+
+// Prevent XSS by validating the link against an allowlist of safe protocols or relative paths
+const safeLink = computed(() => {
+  if (!props.link) return ''
+
+  const trimmedUrl = props.link.trim()
+  const lowerUrl = trimmedUrl.toLowerCase()
+
+  // Allow relative paths, fragments, and specific safe protocols
+  if (
+    lowerUrl.startsWith('/') ||
+    lowerUrl.startsWith('#') ||
+    lowerUrl.startsWith('http://') ||
+    lowerUrl.startsWith('https://') ||
+    lowerUrl.startsWith('mailto:') ||
+    lowerUrl.startsWith('tel:')
+  ) {
+    return trimmedUrl
+  }
+
+  return '#'
 })
 </script>
 
