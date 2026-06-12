@@ -14,7 +14,7 @@
       </div>
 
       <div class="quiz-options">
-        <div
+        <button
           v-for="(option, index) in currentQuestion.options"
           :key="index"
           class="quiz-option"
@@ -23,14 +23,16 @@
             'correct': showFeedback && index === currentQuestion.correct,
             'incorrect': showFeedback && selectedOption === index && index !== currentQuestion.correct
           }"
+          :aria-pressed="selectedOption === index"
+          :disabled="showFeedback"
           @click="selectOption(index)"
         >
           <span class="option-letter">{{ String.fromCharCode(65 + index) }}.</span>
           {{ option }}
-        </div>
+        </button>
       </div>
 
-      <div v-if="showFeedback" class="quiz-feedback" :class="{ correct: isCorrect, incorrect: !isCorrect }">
+      <div v-if="showFeedback" class="quiz-feedback" :class="{ correct: isCorrect, incorrect: !isCorrect }" aria-live="polite">
         <div class="feedback-title">
           {{ isCorrect ? '✓ Correct!' : '✗ Incorrect' }}
         </div>
@@ -311,6 +313,10 @@ if (props.shuffle) {
 }
 
 .quiz-option {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 1rem;
   background-color: white;
   border: 2px solid var(--vp-c-border);
   border-radius: 8px;
@@ -323,10 +329,14 @@ if (props.shuffle) {
   line-height: 1.5;
 }
 
-.quiz-option:hover {
+.quiz-option:hover:not(:disabled) {
   border-color: var(--color-3);
   background-color: rgba(176, 143, 200, 0.05);
   transform: translateX(2px);
+}
+
+.quiz-option:disabled {
+  cursor: default;
 }
 
 .quiz-option.selected {
