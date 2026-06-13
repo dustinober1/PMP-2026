@@ -21,9 +21,16 @@
           :class="{
             'selected': selectedOption === index,
             'correct': showFeedback && index === currentQuestion.correct,
-            'incorrect': showFeedback && selectedOption === index && index !== currentQuestion.correct
+            'incorrect': showFeedback && selectedOption === index && index !== currentQuestion.correct,
+            'disabled': showFeedback
           }"
+          role="button"
+          :tabindex="showFeedback ? -1 : 0"
+          :aria-pressed="selectedOption === index"
+          :aria-disabled="showFeedback"
           @click="selectOption(index)"
+          @keydown.enter.prevent="selectOption(index)"
+          @keydown.space.prevent="selectOption(index)"
         >
           <span class="option-letter">{{ String.fromCharCode(65 + index) }}.</span>
           {{ option }}
@@ -342,6 +349,16 @@ if (props.shuffle) {
 .quiz-option.incorrect {
   border-color: #ef4444;
   background-color: rgba(239, 68, 68, 0.1);
+}
+
+.quiz-option.disabled {
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+.quiz-option:focus-visible {
+  outline: 2px solid var(--color-5);
+  outline-offset: 2px;
 }
 
 .option-letter {

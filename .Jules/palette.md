@@ -1,0 +1,3 @@
+## 2024-11-28 - Custom Selectable Lists Missing Keyboard Activation
+**Learning:** Custom selectable list components (like `.quiz-option` in this repo) often lack proper focus indicators and keyboard activation when built with `div` tags instead of semantic elements like `button` or `<input type="radio">`. This prevents screen reader and keyboard-only users from interacting with quizzes.
+**Action:** Always ensure `tabindex="0"`, `role="button"`, and keyboard event handlers (`@keydown.enter.prevent`, `@keydown.space.prevent`) are present, along with a `:focus-visible` style when adapting `div` tags for interactive elements. Better yet, use native `<button>` elements when possible.

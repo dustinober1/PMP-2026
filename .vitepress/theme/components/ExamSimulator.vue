@@ -957,6 +957,11 @@ const _fmtClock = formatClock
   background: var(--vp-c-brand-soft);
 }
 
+.answer:focus-visible {
+  outline: 2px solid var(--vp-c-brand);
+  outline-offset: 2px;
+}
+
 .letter {
   font-weight: 700;
   color: var(--vp-c-brand);
