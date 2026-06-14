@@ -225,15 +225,22 @@ const loadProgress = () => {
 
     if (saved) {
       try {
+        // 🛡️ SECURITY FIX: Basic structural validation to prevent insecure deserialization
+        // and application crashes from malicious localStorage manipulation
         const progressData = JSON.parse(saved)
+        if (!progressData || typeof progressData !== 'object' || Array.isArray(progressData)) {
+          return
+        }
+
         // Only restore if it's from the last 24 hours
         const savedTime = new Date(progressData.timestamp)
         const now = new Date()
         const hoursDiff = (now - savedTime) / (1000 * 60 * 60)
 
-        if (hoursDiff < 24 && progressData.userAnswers) {
+        if (hoursDiff < 24 && Array.isArray(progressData.userAnswers)) {
           userAnswers.value = progressData.userAnswers
-          currentQuestionIndex.value = Math.min(progressData.currentQuestion, props.questions.length - 1)
+          const safeIndex = typeof progressData.currentQuestion === 'number' ? progressData.currentQuestion : 0
+          currentQuestionIndex.value = Math.min(safeIndex, props.questions.length - 1)
         }
       } catch (e) {
         console.error('Failed to load quiz progress:', e)

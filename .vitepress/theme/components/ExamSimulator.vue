@@ -732,7 +732,11 @@ function loadSavedAttempt() {
   const raw = window.localStorage.getItem(storageKey.value)
   if (!raw) return null
   try {
+    // 🛡️ SECURITY FIX: Basic structural validation to prevent insecure deserialization
+    // and application crashes from malicious localStorage manipulation
     const p = JSON.parse(raw)
+    if (!p || typeof p !== 'object' || Array.isArray(p)) return null
+    if (!Array.isArray(p.answers) || !Array.isArray(p.flagged)) return null
     return p
   } catch {
     return null
