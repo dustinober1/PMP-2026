@@ -506,6 +506,9 @@ function startTimers() {
   examTimer = setInterval(() => {
     if (mode.value !== 'exam') return
     elapsedSeconds.value++
+    if (elapsedSeconds.value % 15 === 0) {
+      persist()
+    }
     if (elapsedSeconds.value >= totalSeconds.value) {
       finalizeExam()
     }
@@ -757,7 +760,7 @@ onBeforeUnmount(() => {
 })
 
 // Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
 })
 
