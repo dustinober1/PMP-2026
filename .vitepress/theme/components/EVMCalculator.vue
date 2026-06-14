@@ -42,20 +42,20 @@ const getStatusClass = (value, isIndex = false) => {
 
     <div class="inputs-grid">
       <div class="input-group">
-        <label>Budget at Completion (BAC)</label>
-        <input type="number" v-model="bac" />
+        <label for="bac">Budget at Completion (BAC)</label>
+        <input id="bac" type="number" v-model="bac" />
       </div>
       <div class="input-group">
-        <label>Planned Value (PV)</label>
-        <input type="number" v-model="pv" />
+        <label for="pv">Planned Value (PV)</label>
+        <input id="pv" type="number" v-model="pv" />
       </div>
       <div class="input-group">
-        <label>Earned Value (EV)</label>
-        <input type="number" v-model="ev" />
+        <label for="ev">Earned Value (EV)</label>
+        <input id="ev" type="number" v-model="ev" />
       </div>
       <div class="input-group">
-        <label>Actual Cost (AC)</label>
-        <input type="number" v-model="ac" />
+        <label for="ac">Actual Cost (AC)</label>
+        <input id="ac" type="number" v-model="ac" />
       </div>
     </div>
 
