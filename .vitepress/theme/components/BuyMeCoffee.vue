@@ -15,6 +15,9 @@ onMounted(() => {
   if (typeof window !== 'undefined' && !document.querySelector('script[data-name="bmc-button"]')) {
     const script = document.createElement('script')
     script.src = 'https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js'
+    // ⚡ Bolt optimization: dynamically created scripts are async by default, but we explicitly
+    // set them just in case to ensure they do not block main thread execution
+    script.async = true
     script.setAttribute('data-name', 'bmc-button')
     script.setAttribute('data-slug', 'dustinober')
     script.setAttribute('data-color', '#40DCA5')
@@ -43,10 +46,12 @@ onMounted(() => {
         rel="noopener noreferrer"
         class="bmc-link"
       >
+        <!-- ⚡ Bolt optimization: defer loading image until it enters viewport -->
         <img 
           src="https://cdn.buymeacoffee.com/buttons/v2/default-green.png" 
           alt="Buy Me A Coffee" 
           class="bmc-img"
+          loading="lazy"
         />
       </a>
     </div>
