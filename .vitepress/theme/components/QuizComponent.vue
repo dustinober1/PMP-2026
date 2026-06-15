@@ -18,12 +18,17 @@
           v-for="(option, index) in currentQuestion.options"
           :key="index"
           class="quiz-option"
+          role="button"
+          tabindex="0"
+          :aria-pressed="selectedOption === index"
           :class="{
             'selected': selectedOption === index,
             'correct': showFeedback && index === currentQuestion.correct,
             'incorrect': showFeedback && selectedOption === index && index !== currentQuestion.correct
           }"
           @click="selectOption(index)"
+          @keydown.enter.prevent="selectOption(index)"
+          @keydown.space.prevent="selectOption(index)"
         >
           <span class="option-letter">{{ String.fromCharCode(65 + index) }}.</span>
           {{ option }}
@@ -327,6 +332,12 @@ if (props.shuffle) {
   border-color: var(--color-3);
   background-color: rgba(176, 143, 200, 0.05);
   transform: translateX(2px);
+}
+
+.quiz-option:focus-visible {
+  outline: 2px solid var(--color-5);
+  outline-offset: 2px;
+  border-color: var(--color-5);
 }
 
 .quiz-option.selected {
