@@ -13,17 +13,22 @@
         {{ currentQuestion.text }}
       </div>
 
-      <div class="quiz-options">
+      <div class="quiz-options" role="radiogroup" aria-label="Quiz Options">
         <div
           v-for="(option, index) in currentQuestion.options"
           :key="index"
           class="quiz-option"
+          role="radio"
+          :aria-checked="selectedOption === index"
+          tabindex="0"
           :class="{
             'selected': selectedOption === index,
             'correct': showFeedback && index === currentQuestion.correct,
             'incorrect': showFeedback && selectedOption === index && index !== currentQuestion.correct
           }"
           @click="selectOption(index)"
+          @keydown.enter.prevent="selectOption(index)"
+          @keydown.space.prevent="selectOption(index)"
         >
           <span class="option-letter">{{ String.fromCharCode(65 + index) }}.</span>
           {{ option }}
