@@ -508,6 +508,8 @@ function startTimers() {
     elapsedSeconds.value++
     if (elapsedSeconds.value >= totalSeconds.value) {
       finalizeExam()
+    } else if (elapsedSeconds.value % 10 === 0) {
+      persist()
     }
   }, 1000)
 }
@@ -531,6 +533,8 @@ function startBreak() {
     breakRemainingSeconds.value--
     if (breakRemainingSeconds.value <= 0) {
       endBreakEarly()
+    } else if (breakRemainingSeconds.value % 10 === 0) {
+      persist()
     }
   }, 1000)
 }
@@ -757,7 +761,7 @@ onBeforeUnmount(() => {
 })
 
 // Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
 })
 
