@@ -1,0 +1,3 @@
+## 2024-06-17 - Add keyboard accessibility to quiz options
+**Learning:** Interactive `div` elements used as options in quizzes lacked keyboard accessibility. It's critical to add `tabindex="0"`, `role="button"`, `:aria-pressed`, and keydown handlers (Enter/Space) to make them accessible to users navigating via keyboard. Additionally, `:focus-visible` styles should be added to provide visual feedback.
+**Action:** When creating custom interactive elements out of non-interactive elements (like `div`), always ensure they are fully keyboard accessible and visually indicate focus states. Better yet, use native `<button>` elements where possible, but if not possible, use the correct ARIA attributes and keyboard event handlers.
