@@ -1,0 +1,3 @@
+## 2024-06-18 - Missing Form Label Associations
+**Learning:** Found `<label>` elements without `for` attributes wrapping `<input>` elements that didn't have `id`s in `EVMCalculator.vue`. This is a crucial accessibility issue as screen readers won't properly associate the labels with the inputs, and users cannot click the label to focus the input.
+**Action:** Always ensure that when creating form inputs, `<label>` elements are either explicitly associated using the `for` attribute pointing to the input's `id`, or implicitly by wrapping the input inside the label. Explicit association (`for` and `id`) is generally preferred for clarity and works better across different ATs.
