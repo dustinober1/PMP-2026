@@ -1,0 +1,3 @@
+## 2024-05-19 - Removed 1Hz localStorage persist in Vue Component
+**Learning:** Found an instance in `ExamSimulator.vue` where a Vue `watch` was monitoring `elapsedSeconds` (which increments every 1s via `setInterval`). The `watch` handler executed a synchronous `localStorage.setItem` for the entire app state, potentially blocking the main thread at 1Hz resulting in micro-stutters during interactions, specifically scrolling or animations.
+**Action:** Always verify what `watch` statements are bound to in Vue components, especially those that trigger expensive synchronous operations like `localStorage.setItem` or complex calculations. Batch or throttle high-frequency events.
