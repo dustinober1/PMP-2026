@@ -506,6 +506,10 @@ function startTimers() {
   examTimer = setInterval(() => {
     if (mode.value !== 'exam') return
     elapsedSeconds.value++
+    // Batch localStorage writes to every 15 seconds instead of every second
+    if (elapsedSeconds.value % 15 === 0) {
+      persist()
+    }
     if (elapsedSeconds.value >= totalSeconds.value) {
       finalizeExam()
     }
@@ -529,6 +533,10 @@ function startBreak() {
   stopTimers()
   breakTimer = setInterval(() => {
     breakRemainingSeconds.value--
+    // Batch localStorage writes to every 15 seconds
+    if (breakRemainingSeconds.value % 15 === 0) {
+      persist()
+    }
     if (breakRemainingSeconds.value <= 0) {
       endBreakEarly()
     }
@@ -750,14 +758,21 @@ onMounted(() => {
   // Ensure expected length
   if (!props.exam?.questions?.length) return
   // Don't auto-resume; show explicit button.
+  if (typeof window !== 'undefined') {
+    window.addEventListener('beforeunload', persist)
+  }
 })
 
 onBeforeUnmount(() => {
+  persist()
   stopTimers()
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('beforeunload', persist)
+  }
 })
 
 // Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
 })
 
