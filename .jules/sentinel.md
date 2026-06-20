@@ -1,0 +1,4 @@
+## 2026-06-20 - Prevent Reverse Tabnabbing and XSS in ConceptCard
+**Vulnerability:** External links passed as props to the Vue component `ConceptCard` were rendering raw `<a>` tags without `target="_blank"` and `rel="noopener noreferrer"`. Furthermore, `href` was unvalidated, exposing an XSS vector through `javascript:` protocols.
+**Learning:** While Vitepress's markdown renderer automatically adds `target="_blank"` and `rel="noreferrer"` to external links, links rendered within custom Vue component slots or via props do NOT receive these automatic protections and must be secured manually.
+**Prevention:** In Vue components, when rendering dynamic `<a>` tag links, dynamically check if the link is external using a regex like `/^https?:\/\//i`, applying `target="_blank"` and `rel="noopener noreferrer"` if true. Always sanitize `href` bindings to prevent `javascript:` execution.
