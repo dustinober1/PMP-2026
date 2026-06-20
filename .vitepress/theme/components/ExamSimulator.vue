@@ -230,7 +230,7 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch, markRaw } from 'vue'
 
 const props = defineProps({
   exam: {
@@ -506,6 +506,7 @@ function startTimers() {
   examTimer = setInterval(() => {
     if (mode.value !== 'exam') return
     elapsedSeconds.value++
+    if (elapsedSeconds.value % 15 === 0) persist()
     if (elapsedSeconds.value >= totalSeconds.value) {
       finalizeExam()
     }
@@ -529,6 +530,7 @@ function startBreak() {
   stopTimers()
   breakTimer = setInterval(() => {
     breakRemainingSeconds.value--
+    if (breakRemainingSeconds.value % 15 === 0) persist()
     if (breakRemainingSeconds.value <= 0) {
       endBreakEarly()
     }
@@ -554,7 +556,7 @@ function startNew() {
   clearSavedAttempt()
   const seed = Math.floor(Math.random() * 2 ** 31)
   session.seed = seed
-  session.questions = buildSessionQuestions(seed)
+  session.questions = markRaw(buildSessionQuestions(seed))
 
   answers.value = Array.from({ length: session.questions.length }, () => null)
   flagged.value = new Set()
@@ -575,7 +577,7 @@ function resume() {
   if (!saved) return
 
   session.seed = saved.seed
-  session.questions = buildSessionQuestions(saved.seed)
+  session.questions = markRaw(buildSessionQuestions(saved.seed))
   answers.value = saved.answers
   flagged.value = new Set(saved.flagged || [])
   activeSectionIndex.value = saved.activeSectionIndex
@@ -746,18 +748,28 @@ function clearSavedAttempt() {
 
 // ---- Lifecycle
 
+const handleBeforeUnload = () => {
+  persist()
+}
+
 onMounted(() => {
+  if (typeof window !== 'undefined') {
+    window.addEventListener('beforeunload', handleBeforeUnload)
+  }
   // Ensure expected length
   if (!props.exam?.questions?.length) return
   // Don't auto-resume; show explicit button.
 })
 
 onBeforeUnmount(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('beforeunload', handleBeforeUnload)
+  }
   stopTimers()
 })
 
 // Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
 })
 
