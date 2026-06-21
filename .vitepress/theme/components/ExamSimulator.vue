@@ -509,6 +509,11 @@ function startTimers() {
     if (elapsedSeconds.value >= totalSeconds.value) {
       finalizeExam()
     }
+    // ⚡ Bolt Optimization: Throttle localStorage writes to every 15s instead of every 1s
+    // to prevent main-thread micro-stutters during the exam.
+    if (elapsedSeconds.value % 15 === 0) {
+      persist()
+    }
   }, 1000)
 }
 
@@ -531,6 +536,9 @@ function startBreak() {
     breakRemainingSeconds.value--
     if (breakRemainingSeconds.value <= 0) {
       endBreakEarly()
+    } else if (breakRemainingSeconds.value % 15 === 0) {
+      // ⚡ Bolt Optimization: Throttle break timer writes to 15s intervals
+      persist()
     }
   }, 1000)
 }
@@ -757,7 +765,10 @@ onBeforeUnmount(() => {
 })
 
 // Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+// ⚡ Bolt Optimization: Removed `elapsedSeconds` from this watch array.
+// Previously, this triggered a synchronous localStorage.setItem call every 1 second
+// as the timer ticked. Timer progress is now persisted on a 15-second interval.
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
 })
 
