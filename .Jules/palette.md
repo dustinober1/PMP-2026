@@ -1,0 +1,3 @@
+## 2025-05-18 - Accessible Quiz Options
+**Learning:** Custom interactive elements (like `div` based quiz options) often lack keyboard accessibility and screen reader support, requiring significant retrofitting.
+**Action:** Always use native semantic elements (like `<button>` or `<input type="radio">`) for interactive choices. When building custom multi-choice lists, implement `role="radiogroup"` with `aria-labelledby` for context, `role="radio"` for items, manage `aria-checked` and disabled states, and ensure `:focus-visible` is styled for keyboard navigation. Use `aria-live="polite"` for dynamic feedback.
