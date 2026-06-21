@@ -9,12 +9,12 @@
     </div>
 
     <div v-if="currentQuestion" class="question-container">
-      <div class="quiz-question">
+      <div id="quiz-question-text" class="quiz-question">
         {{ currentQuestion.text }}
       </div>
 
-      <div class="quiz-options">
-        <div
+      <div class="quiz-options" role="radiogroup" aria-labelledby="quiz-question-text">
+        <button
           v-for="(option, index) in currentQuestion.options"
           :key="index"
           class="quiz-option"
@@ -23,14 +23,17 @@
             'correct': showFeedback && index === currentQuestion.correct,
             'incorrect': showFeedback && selectedOption === index && index !== currentQuestion.correct
           }"
+          role="radio"
+          :aria-checked="selectedOption === index"
+          :disabled="showFeedback"
           @click="selectOption(index)"
         >
           <span class="option-letter">{{ String.fromCharCode(65 + index) }}.</span>
           {{ option }}
-        </div>
+        </button>
       </div>
 
-      <div v-if="showFeedback" class="quiz-feedback" :class="{ correct: isCorrect, incorrect: !isCorrect }">
+      <div v-if="showFeedback" aria-live="polite" class="quiz-feedback" :class="{ correct: isCorrect, incorrect: !isCorrect }">
         <div class="feedback-title">
           {{ isCorrect ? '✓ Correct!' : '✗ Incorrect' }}
         </div>
@@ -321,12 +324,22 @@ if (props.shuffle) {
   align-items: flex-start;
   gap: 0.75rem;
   line-height: 1.5;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
 }
 
-.quiz-option:hover {
+.quiz-option:hover:not(:disabled) {
   border-color: var(--color-3);
   background-color: rgba(176, 143, 200, 0.05);
   transform: translateX(2px);
+}
+
+.quiz-option:focus-visible {
+  outline: 2px solid var(--color-5);
+  outline-offset: 2px;
 }
 
 .quiz-option.selected {
