@@ -226,6 +226,15 @@ const loadProgress = () => {
     if (saved) {
       try {
         const progressData = JSON.parse(saved)
+
+        // Security enhancement: Validate LocalStorage data to prevent poisoning
+        if (!progressData || typeof progressData !== 'object') {
+          throw new Error('Security Warning: Invalid localStorage data type');
+        }
+        if (!Array.isArray(progressData.userAnswers) || typeof progressData.timestamp !== 'string') {
+          throw new Error('Security Warning: Invalid localStorage property structure');
+        }
+
         // Only restore if it's from the last 24 hours
         const savedTime = new Date(progressData.timestamp)
         const now = new Date()
