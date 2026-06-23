@@ -9,12 +9,12 @@
     </div>
 
     <div v-if="currentQuestion" class="question-container">
-      <div class="quiz-question">
+      <div class="quiz-question" id="quiz-question-label">
         {{ currentQuestion.text }}
       </div>
 
-      <div class="quiz-options">
-        <div
+      <div class="quiz-options" role="radiogroup" aria-labelledby="quiz-question-label">
+        <button
           v-for="(option, index) in currentQuestion.options"
           :key="index"
           class="quiz-option"
@@ -24,10 +24,14 @@
             'incorrect': showFeedback && selectedOption === index && index !== currentQuestion.correct
           }"
           @click="selectOption(index)"
+
+          :disabled="showFeedback"
+          role="radio"
+          :aria-checked="selectedOption === index"
         >
           <span class="option-letter">{{ String.fromCharCode(65 + index) }}.</span>
           {{ option }}
-        </div>
+        </button>
       </div>
 
       <div v-if="showFeedback" class="quiz-feedback" :class="{ correct: isCorrect, incorrect: !isCorrect }">
@@ -311,6 +315,12 @@ if (props.shuffle) {
 }
 
 .quiz-option {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  /* outline: none; */
   background-color: white;
   border: 2px solid var(--vp-c-border);
   border-radius: 8px;

@@ -1,0 +1,3 @@
+## 2024-05-23 - Interactive elements need proper semantics
+**Learning:** `div` elements used as interactive quiz options lack built-in accessibility. Using `div` without any roles makes it impossible for screen readers to recognize it as a choice group, and it fails basic keyboard accessibility (no focus).
+**Action:** Always use `<button>` for options, or provide `role="radio"` along with `aria-checked`, inside a `role="radiogroup"` container. Don't use `outline: none` on interactive elements without explicitly adding focus styles to ensure keyboard users can navigate. Do not use `aria-pressed` for radio options, only `aria-checked`.
