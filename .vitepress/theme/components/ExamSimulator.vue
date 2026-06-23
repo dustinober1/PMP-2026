@@ -733,6 +733,15 @@ function loadSavedAttempt() {
   if (!raw) return null
   try {
     const p = JSON.parse(raw)
+    // Security enhancement: Validate LocalStorage data to prevent poisoning
+    if (!p || typeof p !== 'object') {
+      console.warn('Security Warning: Invalid localStorage data type');
+      return null;
+    }
+    if (!Array.isArray(p.answers) || !Array.isArray(p.flagged) || !Array.isArray(p.sectionSubmitted)) {
+      console.warn('Security Warning: Invalid localStorage array structure');
+      return null;
+    }
     return p
   } catch {
     return null
