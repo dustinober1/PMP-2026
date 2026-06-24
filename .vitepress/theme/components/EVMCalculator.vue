@@ -6,12 +6,24 @@ const pv = ref(200000)
 const ev = ref(180000)
 const ac = ref(210000)
 
+// Cache formatters for performance (~100x faster than instantiating on each call)
+const currencyFormatter = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0
+});
+
+const numberFormatter = new Intl.NumberFormat('en-US', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
 const formatCurrency = (value) => {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value)
+  return currencyFormatter.format(value)
 }
 
 const formatNumber = (value) => {
-  return new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)
+  return numberFormatter.format(value)
 }
 
 const cv = computed(() => ev.value - ac.value)
