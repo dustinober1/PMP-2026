@@ -1,0 +1,3 @@
+## 2023-10-25 - Flashcard Component Accessibility
+**Learning:** Custom interactive elements (like `div` elements used as cards or buttons) frequently miss native keyboard support. Although they work with a mouse click, they are inaccessible to keyboard users unless explicitly made focusable and given key event handlers.
+**Action:** Always add `tabindex="0"`, appropriate ARIA roles (e.g., `role="button"`), `:aria-expanded`, and `@keydown.enter`/`@keydown.space.prevent` listeners when building interactive widgets from non-interactive HTML elements. Also ensure a clear `:focus-visible` outline is provided.
