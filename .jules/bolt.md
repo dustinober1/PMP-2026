@@ -1,0 +1,3 @@
+## 2026-06-26 - ExamSimulator localStorage Bottleneck
+**Learning:** The ExamSimulator was aggressively writing to localStorage every 1 second via a watcher on `elapsedSeconds`. Because `JSON.stringify` and `localStorage.setItem` are synchronous, this blocks the main thread slightly on every tick and creates unnecessary garbage collection over a 4-hour exam. Additionally, break timer progress wasn't being saved at all.
+**Action:** Removed time-based variables from Vue watchers and instead trigger persistence at fixed intervals (e.g., every 10 seconds) directly from the timer intervals. This reduces I/O operations by 90% while maintaining safe state recovery.
