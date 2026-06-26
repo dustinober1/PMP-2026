@@ -1,0 +1,4 @@
+## 2025-02-12 - Missing Security Headers in Firebase Hosting Configuration
+**Vulnerability:** The application is hosted on Firebase but was missing standard security headers (like Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options, X-XSS-Protection, and Referrer-Policy) in its configuration.
+**Learning:** This is a common security gap in static site hosting setups. Since static sites often don't have a traditional backend server running application logic, developers sometimes forget that the hosting provider needs to be configured to send security headers.
+**Prevention:** Always check and configure the hosting provider's configuration file (like `firebase.json` for Firebase, or `vercel.json`, `netlify.toml`) to include standard security headers as part of the initial deployment setup.
