@@ -509,6 +509,10 @@ function startTimers() {
     if (elapsedSeconds.value >= totalSeconds.value) {
       finalizeExam()
     }
+    // Periodic save to avoid expensive watch
+    if (elapsedSeconds.value % 15 === 0) {
+      persist()
+    }
   }, 1000)
 }
 
@@ -527,10 +531,15 @@ function startBreak() {
   mode.value = 'break'
   breakRemainingSeconds.value = 5 * 60
   stopTimers()
+  persist() // Explicit persist when mode changes to break
   breakTimer = setInterval(() => {
     breakRemainingSeconds.value--
     if (breakRemainingSeconds.value <= 0) {
       endBreakEarly()
+    }
+    // Periodic save during break
+    if (breakRemainingSeconds.value % 15 === 0) {
+      persist()
     }
   }, 1000)
 }
@@ -757,7 +766,7 @@ onBeforeUnmount(() => {
 })
 
 // Persist on important changes
-watch([activeQuestionGlobalIndex, activeSectionIndex, elapsedSeconds, mode], () => {
+watch([activeQuestionGlobalIndex, activeSectionIndex, mode], () => {
   persist()
 })
 
