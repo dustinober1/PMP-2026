@@ -1,0 +1,4 @@
+## 2024-05-18 - [Security Headers Enhancement]
+**Vulnerability:** The application is a static site hosted via Firebase Hosting. Default Firebase configuration does not include basic security headers like `X-Frame-Options`, `X-Content-Type-Options`, `X-XSS-Protection`, and `Referrer-Policy`. This leaves the application susceptible to clickjacking, MIME-sniffing, and other client-side attacks, although the impact is lower given the lack of backend logic and user authentication.
+**Learning:** Firebase Hosting `firebase.json` allows easy addition of global headers. Even for static sites, defense-in-depth with standard security headers is an important best practice to mitigate potential browser-based attacks or issues if dynamic content is ever added.
+**Prevention:** Added standard security headers to `firebase.json` for all routes (`**/*`). Future projects should include these headers in the hosting configuration from the start.
